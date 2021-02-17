@@ -24,44 +24,35 @@
             - 코드설명
                 1. 모듈 삽입 및 객체 형성
 
-                    ```python
-                    import cv2
-                    ```
+                     > import cv2
 
                     Open CV를 사용하기 위한 cv2모듈을 삽입
 
-                    ```python
-                    xml = 'haarcascades/nose.xml'
-                    nose_cascade = cv2.CascadeClassifier(xml)
-                    ```
+                     > xml = 'haarcascades/nose.xml'
+                     > nose_cascade = cv2.CascadeClassifier(xml)
+
 
                     코 검출을 위한 Haar-Cascade 데이터를 읽어 CascadeClassifier 객체를 형성
 
                 2. 영상 캡쳐 설정
 
-                    ```python
-                    cap = cv2.VideoCapture(0)
-                    cap.set(3, 640)
-                    cap.set(4, 480)
-                    ```
+                    > cap = cv2.VideoCapture(0)
+                    > cap.set(3, 640)
+                    > cap.set(4, 480)
 
                     영상 캡쳐를 위한 Open CV VideoCapture를 불러옴
-
                     디바이스 지정 후 화면 크기 설정
 
                 3. 코 인식 및 출력
 
                     Esc키를 누를 때까지 지속
 
-                    ```python
-                    while True:
-                        ret, frame = cap.read()
-                        frame = cv2.flip(frame, 1)
-                        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-                    ```
+                    > while True:
+                        > ret, frame = cap.read()
+                        > frame = cv2.flip(frame, 1)
+                        > gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
                     촬영한 영상의 프레임을 읽음.
-
                     읽은 프레임을 좌우반전하고 회색조로 전환
 
                      
@@ -72,15 +63,15 @@
 
                     전환한 프레임 이미지 내에서 코를 검출하여 좌표를 튜플 형태로 noses리스트에 저장
 
-                    ```python
-                        if len(noses):
-                            print("Non-Mask Face Detected! Count:", len(noses))
-                        else:
-                            print("Non-Mask Face Undetected")
 
-                        if len(noses):
-                            for (x, y, w, h) in noses:
-                                cv2.rectangle(frame, (x, y), (x + w, y + h), (255, 0, 0), 2)
+                    >     if len(noses):
+                    >         print("Non-Mask Face Detected! Count:", len(noses))
+                    >     else:
+                    >         print("Non-Mask Face Undetected")
+
+                    >     if len(noses):
+                    >         for (x, y, w, h) in noses:
+                    >             cv2.rectangle(frame, (x, y), (x + w, y + h), (255, 0, 0), 2)
 
                     		cv2.imshow('result', frame)
                     ```
