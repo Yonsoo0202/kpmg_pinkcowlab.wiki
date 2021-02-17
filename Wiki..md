@@ -24,7 +24,7 @@
             - 코드설명
                 1. 모듈 삽입 및 객체 형성
 
-                     > import cv2
+>                      import cv2
 
                     Open CV를 사용하기 위한 cv2모듈을 삽입
 
